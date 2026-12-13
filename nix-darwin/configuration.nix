@@ -1,5 +1,6 @@
-{ pkgs, ... }: {
+{ pkgs, inputs, ... }: {
   system.primaryUser = "victormodig";
+  networking.hostName = "M5-Pro";
   nix.enable = false;
 
   users.users.victormodig = {
@@ -25,6 +26,7 @@
     yazi
     zellij
     btop
+    SDL2
     pyright
     rust-analyzer
     clang-tools
@@ -36,6 +38,7 @@
     google-java-format
     jdt-language-server
     asm-lsp
+    inputs.autolith.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   homebrew = {
@@ -43,6 +46,7 @@
     onActivation.cleanup = "zap";
     casks = [
       "ghostty"
+      "tinycast"
     ];
   };
 
@@ -55,6 +59,7 @@
 
   home-manager.users.victormodig = { ... }: {
     imports = [
+      ./modules/codex.nix
       ./modules/fish.nix
       ./modules/tmux.nix
       ./modules/ghostty.nix

@@ -7,6 +7,7 @@
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    autolith.url = "github:lambda-symbolics/autolith";
   };
 
   outputs = inputs@{ nix-darwin, nixpkgs, home-manager, ... }: {

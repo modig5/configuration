@@ -17,15 +17,20 @@
       bind -r j select-pane -D
       bind -r h select-pane -L
       bind -r l select-pane -R
-      set -g status-position bottom
-      set -g status-bg colour234
-      set -g status-fg colour137
-      set -g status-left ""
-      set -g status-right '#[fg=colour233,bg=colour241,bold] %d/%m #[fg=colour233,bg=colour245,bold] %H:%M:%S '
-      set -g status-right-length 50
+      set -g status-position top
+      set -g status-justify absolute-centre
+      set -g status-style "bg=#000000"
+      set -g status-left "#S"
       set -g status-left-length 20
-      setw -g window-status-current-format ' #I#[fg=colour250]:#[fg=colour255]#W#[fg=colour50]#F '
-      setw -g window-status-format ' #I#[fg=colour237]:#[fg=colour250]#W#[fg=colour244]#F '
+      set -g status-right ""
+      set -g status-interval 5
+      set -g set-titles on
+      set -g set-titles-string '#{?@codex_prompt_title,#{@codex_prompt_title},#S:#I:#W}'
+      set -g window-status-separator ""
+      set -g window-status-current-style "fg=colour255,bg=#000000,bold"
+      # Use the window-local color set by Codex hooks, with white as the default.
+      set -g window-status-format '#[default]#[fg=#{?@codex_tab_color,#{@codex_tab_color},white}] #I:#W#{?window_flags,#{window_flags},} #[default]'
+      set -g window-status-current-format '#[default]#[fg=#{?@codex_tab_color,#{@codex_tab_color},white}] #I:#W#{?window_flags,#{window_flags},} #[default]'
     '';
   };
 }

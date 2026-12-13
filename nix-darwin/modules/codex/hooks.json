@@ -1,0 +1,65 @@
+{
+  "description": "Persistent tmux tab colors for Codex and a terminal title from the latest prompt.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/bash \"$HOME/.config/scripts/codex-tmux-status.sh\" start",
+            "timeout": 3
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent codex 2>/dev/null || true'",
+            "timeout": 5,
+            "statusMessage": "Loading Rex terminal context"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/bash \"$HOME/.config/scripts/codex-tmux-status.sh\" running",
+            "timeout": 3
+          },
+          {
+            "type": "command",
+            "command": "/bin/bash \"$HOME/.config/scripts/agent-prompt-title.sh\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/bash \"$HOME/.config/scripts/codex-tmux-status.sh\" done",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/bash \"$HOME/.config/scripts/codex-tmux-status.sh\" interrupted",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}
